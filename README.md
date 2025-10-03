@@ -1,23 +1,40 @@
-# DevOps Directory
+# DevOps Configuration for Python Backend
 
-This directory contains the Docker configuration files for the project.
+This directory contains the Docker configuration to build and run the sample Python backend application for this project.
 
-## Files
+The backend is a minimal "Hello, World" API created with the FastAPI framework. The primary purpose is to provide a working example for the DevOps toolchain.
 
-- `Dockerfile`: This file contains the instructions to build the Docker image for the backend application. It specifies the base image, working directory, dependencies to install, and the command to run the application.
+## Prerequisites
 
-- `docker-compose.yml`: This file is used to define and run multi-container Docker applications. It specifies the services, networks, and volumes for your application.
+Before you begin, ensure you have the following installed on your system:
+- Docker
+- Docker Compose
 
 ## Usage
 
-To build and run the application using Docker Compose, navigate to this directory in your terminal and run:
+To build the Docker image and run the application using Docker Compose, navigate to the `devops` directory in your terminal and run:
 
 ```bash
 docker-compose up --build
 ```
-This command will launch the application and its associated services, following the configuration defined in the docker-compose.yml file.
+This command will:
+1. Build the Docker image for the backend application based on the `Dockerfile`.
+2. Start the container.
+3. Map port 8000 on your host machine to port 80 in the container.
 
-### Project structure is considered in following way:
+### Verification
+
+After the containers are up and running, open your web browser and navigate to:
+[http://localhost:8000](http://localhost:8000)
+
+You should see a JSON response like this:
+```json
+{"Hello":"World"}
+```
+
+## Project Structure
+
+This project is structured with the application code and the DevOps configuration in separate directories:
 
 ```
 project/
@@ -29,9 +46,5 @@ project/
     │   └── main.py
     └── requirements/
         └── dev.txt
-
 ```
-
-This structure illustrates how the DevOps directory fits into the larger project.
-
-We encourage you to explore and utilize these Docker configuration files to streamline the deployment of your backend application.
+This separation of concerns makes the project easier to manage and scale.
